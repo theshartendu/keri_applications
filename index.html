@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="KeRi Applications — हिंदी में पेशेवर अवकाश प्रार्थना पत्र तैयार करें।">
+  <title>KeRi Applications</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="KeRi Applications home"><span class="brand-mark">K</span><span><b>KeRi</b><small>APPLICATIONS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="create"><span>✦</span> नया आवेदन</button>
+      <button class="nav-item" data-view="profile"><span>◉</span> मेरी प्रोफाइल</button>
+      <div class="sidebar-note"><span class="live-dot"></span> आपका डेटा इसी डिवाइस में सुरक्षित</div>
+      <div class="sidebar-footer">Developed by Shartendu<br><small>Version 0.1 · First Preview</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">HINDI LEAVE LETTER STUDIO</div><h1 id="pageTitle">नया अवकाश आवेदन</h1></div>
+        <button class="profile-chip" id="profileShortcut"><span class="avatar">S</span><span id="profileChipName">प्रोफाइल सेट करें</span><span>⌄</span></button>
+      </header>
+
+      <section id="createView" class="view">
+        <div class="welcome-panel">
+          <div><div class="eyebrow light">SIMPLE. FORMAL. READY TO SHARE.</div><h2>आपका आवेदन,<br>सही सरकारी भाषा में।</h2><p>जानकारी भरें, प्रारूप चुनें और साफ-सुथरा PDF तैयार करें।</p></div>
+          <div class="welcome-art" aria-hidden="true"><div class="paper-icon"><span>आवेदन</span><i></i><i></i><i></i><b>✓</b></div></div>
+        </div>
+
+        <div class="content-grid">
+          <section class="form-card">
+            <div class="section-heading"><div><span class="step">01</span><h3>आवेदन की जानकारी</h3></div><span class="muted">सभी जानकारी हिंदी में भरें</span></div>
+            <div class="field-label">अवकाश का प्रकार</div>
+            <div class="leave-options">
+              <label class="leave-option selected"><input type="radio" name="leaveType" value="CL" checked><span class="leave-icon">☀</span><span><b>आकस्मिक अवकाश</b><small>Casual Leave · CL</small></span><em>✓</em></label>
+              <label class="leave-option"><input type="radio" name="leaveType" value="EL"><span class="leave-icon">▤</span><span><b>अर्जित अवकाश</b><small>Earned Leave · EL</small></span><em>✓</em></label>
+              <label class="leave-option"><input type="radio" name="leaveType" value="MED"><span class="leave-icon">＋</span><span><b>चिकित्सा अवकाश</b><small>Medical Leave</small></span><em>✓</em></label>
+            </div>
+
+            <div class="form-row">
+              <div class="field"><label for="fromDate">अवकाश कब से</label><input type="date" id="fromDate"></div>
+              <div class="field"><label for="toDate">कब तक</label><input type="date" id="toDate"></div>
+            </div>
+            <div class="field-hint">लगातार तारीखों के लिए ऊपर की अवधि चुनें। अलग-अलग तारीखों के लिए नीचे जोड़ें।</div>
+            <div class="field"><label for="extraDate">अलग-अलग तारीख जोड़ें <span class="optional">वैकल्पिक</span></label><div class="inline-input"><input type="date" id="extraDate"><button class="soft-button" id="addDate">+ तारीख जोड़ें</button></div><div id="dateChips" class="date-chips"></div></div>
+            <div class="form-row">
+              <div class="field"><label for="applicationDate">आवेदन की तारीख <span class="optional">वैकल्पिक</span></label><input type="date" id="applicationDate"></div>
+              <div class="field"><label for="recipient">प्रति / अधिकारी</label><input id="recipient" placeholder="प्रधानाचार्य महोदय"></div>
+            </div>
+            <div class="field"><label for="purpose">अवकाश का कारण</label><textarea id="purpose" rows="3" placeholder="जैसे: घर में पूजा है, सिरदर्द है, बेटे का मुंडन है..."></textarea><div class="field-hint">छोटा कारण लिखें। Smart Hindi Writer उसे औपचारिक भाषा में बदलेगा।</div></div>
+            <div class="field"><label for="office">कार्यालय / संस्थान का नाम</label><input id="office" placeholder="राजकीय पॉलिटेक्निक, केनौरा, सुलतानपुर"></div>
+            <button class="primary-button full" id="generateBtn">आवेदन तैयार करें <span>→</span></button>
+          </section>
+
+          <aside class="side-info">
+            <div class="mini-card">
+              <div class="mini-icon">✍</div><h3>आपका हस्ताक्षर</h3><p id="signatureStatus">अभी हस्ताक्षर अपलोड नहीं है। प्रोफाइल में जाकर जोड़ें।</p><button class="text-button" id="signatureShortcut">हस्ताक्षर सेट करें →</button>
+            </div>
+            <div class="mini-card pale">
+              <div class="mini-icon">⌘</div><h3>Smart Hindi Writer</h3><p>सामान्य कारणों को पहचानकर शिष्ट एवं कार्यालयीन हिंदी में बदलता है। यह संस्करण बिना AI API के ऑफलाइन नियमों पर काम करता है।</p>
+            </div>
+            <div class="privacy-note">🔒 <span>नाम, हस्ताक्षर और आवेदन आपके ब्राउज़र में ही सेव रहते हैं।</span></div>
+          </aside>
+        </div>
+
+        <section class="preview-section hidden" id="previewSection">
+          <div class="preview-heading"><div><div class="eyebrow">APPLICATION PREVIEW</div><h2>आपका आवेदन तैयार है</h2></div><div class="preview-actions"><button class="soft-button" id="regenBtn">↻ दूसरा प्रारूप</button><button class="primary-button" id="printBtn">PDF / Print ↗</button></div></div>
+          <div class="template-switch"><button id="prevTemplate" aria-label="Previous template">‹</button><span id="templateCount">प्रारूप 1 / 6</span><button id="nextTemplate" aria-label="Next template">›</button><span class="template-name" id="templateName">विनम्र एवं पारंपरिक</span></div>
+          <article class="document" id="documentPreview"></article>
+          <p class="print-tip">PDF के लिए “PDF / Print” चुनें और ब्राउज़र के Print विकल्प में “Save as PDF” चुनें।</p>
+        </section>
+      </section>
+
+      <section id="profileView" class="view hidden">
+        <div class="profile-layout">
+          <section class="form-card">
+            <div class="section-heading"><div><span class="step">01</span><h3>कर्मचारी प्रोफाइल</h3></div></div>
+            <div class="field"><label for="employeeName">कर्मचारी का नाम</label><input id="employeeName" placeholder="अपना पूरा नाम"></div>
+            <div class="field"><label for="designation">पदनाम</label><input id="designation" placeholder="जैसे: कनिष्ठ सहायक"></div>
+            <div class="field"><label for="headDesignation">कार्यालय अध्यक्ष का पद</label><input id="headDesignation" placeholder="जैसे: प्रधानाचार्य महोदय"></div>
+            <div class="field"><label for="defaultOffice">कार्यालय / संस्थान</label><input id="defaultOffice" placeholder="कार्यालय का पूरा नाम"></div>
+            <div class="signature-box"><div><h3>नीली स्याही का हस्ताक्षर</h3><p>साफ कागज पर किए गए हस्ताक्षर की फोटो अपलोड करें। सफेद/हल्का बैकग्राउंड हटाकर नीले इंक रंग में बदला जाएगा।</p></div><label class="upload-button">↑ हस्ताक्षर अपलोड करें<input type="file" id="signatureFile" accept="image/*" hidden></label><div class="signature-preview" id="signaturePreview">यहाँ हस्ताक्षर का प्रीव्यू दिखेगा</div><button class="text-button danger hidden" id="removeSignature">हस्ताक्षर हटाएँ</button></div>
+            <button class="primary-button full" id="saveProfile">प्रोफाइल सेव करें</button>
+          </section>
+          <aside class="mini-card pale"><div class="mini-icon">ⓘ</div><h3>प्रोफाइल कैसे इस्तेमाल होगी?</h3><p>आपका नाम और पदनाम हर आवेदन के “भवदीय” भाग में अपने आप आएगा। कोई जानकारी खाली होने पर डैश की जगह रहेगी। हस्ताक्षर भी अपने आप जोड़ा जाएगा।</p></aside>
+        </div>
+      </section>
+      <footer class="mobile-footer">KeRi Applications <span>·</span> Developed by Shartendu</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
