@@ -22,7 +22,7 @@
 - Smart Hindi Writer वास्तविक AI नहीं है। यह ज्ञात हिंदी/अंग्रेज़ी keywords और नियमों से सामान्य कारण पहचानता है; अज्ञात कारण को मूल रूप में रखता है।
 - PDF बनाने के लिए ब्राउज़र का Print → Save as PDF उपयोग होता है। Nirmala UI उपलब्ध न होने पर सिस्टम का हिंदी फॉन्ट fallback होगा।
 
-## Deployment
+## Automated validation\n\nGitHub Actions runs JavaScript syntax checks, pure application-rule tests, HTML duplicate-ID checks, and script-reference checks on every push and pull request to `main`.\n\n## Deployment
 अभी GitHub Pages workflow या deployment configuration जानबूझकर नहीं जोड़ी गई है। इसे केवल उपयोगकर्ता के स्पष्ट निर्देश पर सक्षम किया जाएगा।
 
 Developed by Shartendu.
