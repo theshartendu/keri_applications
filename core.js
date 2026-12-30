@@ -1,7 +1,7 @@
 /* Pure application rules; shared by browser app and automated tests. */
 (function(root){
 "use strict";
-function parseDate(value){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value||""))return null;const [y,m,d]=value.split("-").map(Number);const date=new Date(y,m-1,d,12);return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d?date:null;}
+function parseDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||""))return null;const [y,m,d]=value.split("-").map(Number);const date=new Date(y,m-1,d,12);return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d?date:null;}
 function isoLocal(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
 function collectDates(from,to,extras=[]){
  const dates=[...extras];
