@@ -3,6 +3,8 @@ const STORE = "keri-applications-v1";
 const state = { profile: {}, signature: "", extraDates: [], templates: [], templateIndex: 0, generated: null };
 const templateNames = ["विनम्र एवं पारंपरिक","संक्षिप्त कार्यालयीन","विस्तृत औपचारिक","सरल एवं शिष्ट","प्रभावशाली निवेदन","प्रशासनिक शैली"];
 const purposeRules = [
+  {keys:["lucknow ghumane jana","lucknow ghoomne jana","lucknow ghumne jana","lucknow ghumne jaana","lucknow ghoomne jaana"], text:"लखनऊ भ्रमण हेतु जाना आवश्यक होने के कारण"},
+  {keys:["ghumane jana","ghoomne jana","ghumne jana","ghumne jaana","ghoomne jaana","sair karne jana","sair ko jana"], text:"भ्रमण हेतु जाना आवश्यक होने के कारण"},
   {keys:["सरदर्द","सिरदर्द","सिर दर्द","सिर में दर्द","headache"], text:"सिरदर्द एवं अस्वस्थता के कारण"},
   {keys:["बुखार","ज्वर","fever","ताप","bukhar","bukhaar","bukhar aur ilaaj","bukhar aur ilaj","bukhar hai","fever hai"], text:"बुखार से पीड़ित होने तथा उपचार चलने के कारण"},
   {keys:["खांसी","जुकाम","सर्दी","cold","cough"], text:"सर्दी-जुकाम एवं अस्वस्थता के कारण"},
