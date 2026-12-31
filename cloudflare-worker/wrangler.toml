@@ -1,3 +1,10 @@
 name = "keri-hindi-ai"
 main = "worker.js"
 compatibility_date = "2026-12-31"
+
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "731942"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
