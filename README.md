@@ -28,11 +28,13 @@
 Developed by Shartendu.
 
 ## AI Hindi Writer setup (one-time)
-1. Create a Gemini API key in Google AI Studio.
-2. Deploy `cloudflare-worker/worker.js` as a Cloudflare Worker using `cloudflare-worker/wrangler.toml`.
-3. In Worker Settings → Variables and Secrets, add secret `GEMINI_API_KEY` (never add it to GitHub).
-4. Set the Worker rate-limit binding from wrangler.toml (10 requests per minute per IP; Cloudflare's binding is approximate).
-5. Copy the deployed `.workers.dev` URL into `ai-config.js` as `window.KERI_AI_ENDPOINT = "https://YOUR-WORKER.workers.dev";` and commit.
-6. AI sends only the purpose text; Gemini request uses `store: false`. Profile and signature remain local.
+AI Worker deployment is automated through GitHub Actions. In GitHub repository Settings → Secrets and variables → Actions → New repository secret, add:
+- `CLOUDFLARE_API_TOKEN`: Cloudflare API token with permission to deploy Workers scripts.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
+- `GEMINI_API_KEY`: Gemini API key from Google AI Studio.
 
-The Worker allows requests only from the GitHub Pages origin. Do not expose the Gemini key in frontend files.
+After adding all three secrets, run the **Deploy KeRi Hindi AI Worker** workflow from Actions (or push a change under `cloudflare-worker/`). The Gemini key is uploaded as a Worker secret; it is never stored in the public source code. The Worker rate-limits requests (10/minute/IP, approximate), accepts requests only from this GitHub Pages origin, limits purpose text to 500 characters, and asks Gemini with `store: false`.
+
+After the first deployment, copy the Worker URL shown in the workflow log (usually `https://keri-hindi-ai.<your-subdomain>.workers.dev`) into `ai-config.js` as `window.KERI_AI_ENDPOINT = "https://...";`. Commit that one-line setting to activate the button. Until then, the button clearly reports that AI is not connected.
+
+AI sends only the leave-purpose text. Employee profile, signature, dates, and office details stay in the browser. Do not place any API key in `ai-config.js` or other frontend files.
