@@ -19,6 +19,8 @@ jobs:
         run: |
           node --check app.js
           node --check core.js
+          node --check ai-config.js
+          node --input-type=module --check < cloudflare-worker/worker.js
       - name: Run application logic tests
         run: node --test tests/*.test.js
       - name: Validate HTML IDs and script references
