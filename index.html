@@ -51,7 +51,7 @@
               <div class="field"><label for="applicationDate">आवेदन की तारीख <span class="optional">वैकल्पिक</span></label><input type="date" id="applicationDate"></div>
               <div class="field"><label for="recipient">प्रति / अधिकारी</label><input id="recipient" placeholder="प्रधानाचार्य महोदय"></div>
             </div>
-            <div class="field"><label for="purpose">अवकाश का कारण</label><textarea id="purpose" rows="3" placeholder="जैसे: घर में पूजा है, सिरदर्द है, बेटे का मुंडन है..."></textarea><div class="field-hint">छोटा कारण लिखें। Smart Hindi Writer उसे औपचारिक भाषा में बदलेगा।</div></div>
+            <div class="field"><label for="purpose">अवकाश का कारण</label><textarea id="purpose" rows="3" placeholder="जैसे: घर में पूजा है, सिरदर्द है, बेटे का मुंडन है..."></textarea><div class="ai-action-row"><button type="button" class="soft-button" id="aiPolishBtn">✦ AI से शुद्ध हिंदी में बदलें</button><span id="aiStatus" class="field-hint" role="status" aria-live="polite">AI केवल इसी कारण को प्रोसेस करेगा; प्रोफाइल और हस्ताक्षर नहीं भेजे जाएँगे।</span></div><div class="field-hint">छोटा कारण लिखें। AI उसे शुद्ध और औपचारिक कार्यालयीन हिंदी में बदलेगा।</div></div>
             <div class="field"><label for="office">कार्यालय / संस्थान का नाम</label><input id="office" placeholder="राजकीय पॉलिटेक्निक, केनौरा, सुलतानपुर"></div>
             <button class="primary-button full" id="generateBtn">आवेदन तैयार करें <span>→</span></button>
           </section>
@@ -92,6 +92,8 @@
       <footer class="mobile-footer">KeRi Applications <span>·</span> Developed by Shartendu</footer>
     </main>
   </div>
-  <script src="core.js"></script>\n  <script src="app.js"></script>
+  <script src="core.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
