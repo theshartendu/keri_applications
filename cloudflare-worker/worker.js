@@ -37,6 +37,10 @@ export default {
     if (request.method !== "POST") return response({ error: "केवल POST अनुरोध स्वीकार है।" }, 405, origin);
     if (!env.GEMINI_API_KEY) return response({ error: "AI सेवा की API key सेट नहीं है।" }, 503, origin);
 
+    const clientKey = request.headers.get("cf-connecting-ip") || "unknown";
+    const limit = await env.AI_RATE_LIMITER.limit({ key: clientKey });
+    if (!limit.success) return response({ error: "बहुत अधिक अनुरोध हो गए हैं। एक मिनट बाद फिर प्रयास करें।" }, 429, origin);
+
     let payload;
     try { payload = await request.json(); }
     catch { return response({ error: "अनुरोध का प्रारूप सही नहीं है।" }, 400, origin); }
