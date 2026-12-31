@@ -26,3 +26,13 @@
 अभी GitHub Pages workflow या deployment configuration जानबूझकर नहीं जोड़ी गई है। इसे केवल उपयोगकर्ता के स्पष्ट निर्देश पर सक्षम किया जाएगा।
 
 Developed by Shartendu.
+
+## AI Hindi Writer setup (one-time)
+1. Create a Gemini API key in Google AI Studio.
+2. Deploy `cloudflare-worker/worker.js` as a Cloudflare Worker using `cloudflare-worker/wrangler.toml`.
+3. In Worker Settings → Variables and Secrets, add secret `GEMINI_API_KEY` (never add it to GitHub).
+4. Set the Worker rate-limit binding from wrangler.toml (10 requests per minute per IP; Cloudflare's binding is approximate).
+5. Copy the deployed `.workers.dev` URL into `ai-config.js` as `window.KERI_AI_ENDPOINT = "https://YOUR-WORKER.workers.dev";` and commit.
+6. AI sends only the purpose text; Gemini request uses `store: false`. Profile and signature remain local.
+
+The Worker allows requests only from the GitHub Pages origin. Do not expose the Gemini key in frontend files.
