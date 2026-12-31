@@ -29,6 +29,24 @@ function renderSignature(){const box=$("signaturePreview");box.innerHTML=state.s
 $("signatureFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=await processSignature(file);state.signature=data;persist();renderSignature();updateProfileChip();}catch(err){alert("इस तस्वीर को प्रोसेस नहीं किया जा सका। दूसरी तस्वीर चुनें।");}e.target.value="";});
 $("removeSignature").addEventListener("click",()=>{state.signature="";persist();renderSignature();updateProfileChip();});
 function processSignature(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const max=1100,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);const im=ctx.getImageData(0,0,canvas.width,canvas.height),d=im.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],bright=(r+g+b)/3,spread=Math.max(r,g,b)-Math.min(r,g,b);let ink=Math.max(0,Math.min(1,(247-bright)/95));if(bright>242&&spread<22)ink=0;else if(bright>225&&spread<18)ink*=.55;d[i]=22;d[i+1]=70;d[i+2]=145;d[i+3]=Math.round(d[i+3]*ink);}ctx.putImageData(im,0,0);URL.revokeObjectURL(url);resolve(canvas.toDataURL("image/png"));};img.onerror=reject;img.src=url;});}
+async function polishPurposeWithAI(){
+ const raw=$("purpose").value.trim();
+ const status=$("aiStatus"),button=$("aiPolishBtn");
+ if(!raw){status.textContent="पहले अवकाश का कारण लिखें।";return;}
+ const endpoint=window.KERI_AI_ENDPOINT||"";
+ if(!endpoint){status.textContent="AI सेवा अभी कनेक्ट नहीं है। Worker सेटअप के बाद सक्रिय होगी।";return;}
+ button.disabled=true;button.textContent="AI सुधार रहा है…";status.textContent="केवल कारण का पाठ सुरक्षित AI सेवा को भेजा जा रहा है।";
+ try{
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({purpose:raw})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"AI सेवा से उत्तर नहीं मिला।");
+  if(typeof data.purpose!=="string"||!data.purpose.trim())throw new Error("AI से मान्य हिंदी पाठ नहीं मिला।");
+  $("purpose").value=data.purpose.trim();
+  status.textContent="कारण शुद्ध हिंदी में बदल दिया गया है। आवेदन तैयार करने से पहले इसे देख लें।";
+ }catch(error){status.textContent="AI सुधार नहीं हो सका: "+error.message+" मूल पाठ सुरक्षित है।";}
+ finally{button.disabled=false;button.textContent="✦ AI से शुद्ध हिंदी में बदलें";}
+}
+$("aiPolishBtn").addEventListener("click",polishPurposeWithAI);
 function normalize(s){return s.toLocaleLowerCase("hi").replace(/[।,!?]/g," ").replace(/\s+/g," ").trim();}
 function smartPurpose(raw,type){if(!raw.trim())return "व्यक्तिगत एवं आवश्यक कारणवश";const clean=normalize(raw);for(const rule of purposeRules){if(rule.keys.some(k=>clean.includes(normalize(k))))return rule.text;}if(/[a-z]/i.test(raw))return "अन्य आवश्यक व्यक्तिगत कारणों से";return raw.trim().replace(/[।]+$/,"");}
 function formatDate(v){if(!v)return "................";const [y,m,d]=v.split("-").map(Number);return new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long",year:"numeric"}).format(new Date(y,m-1,d));}
